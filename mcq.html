@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate MCQs — Brain Wave</title>
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+    <link rel="manifest" href="/static/site.webmanifest">
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<nav>
+    <a class="nav-logo" href="/">Brain Wave</a>
+    <div class="nav-links">
+        <a class="nav-link" href="/summarize.html">📄 Summarize</a>
+        <a class="nav-link active" href="/mcq.html">🧠 MCQs</a>
+        <a class="nav-link" href="/results.html">📋 History</a>
+    </div>
+</nav>
+
+<main>
+    <div class="feature-content">
+        <div class="feature-header">
+            <h2>🧠 Generate MCQs</h2>
+            <p>Upload a PDF and generate practice multiple-choice questions.</p>
+        </div>
+        <form id="mcq-form" enctype="multipart/form-data">
+            <div class="upload-zone" onclick="document.getElementById('mcq-file').click()">
+                <div class="upload-icon-big">📂</div>
+                <p class="upload-title">Click to choose a PDF</p>
+                <p class="upload-sub">Supports text-based PDFs up to 16MB</p>
+                <input type="file" id="mcq-file" accept=".pdf" required style="display:none">
+                <div class="file-name" id="mcq-filename">No file selected</div>
+            </div>
+            <button type="submit" class="action-btn">🎯 Generate MCQs</button>
+        </form>
+        <div id="mcq-output" class="output-box" style="display:none"></div>
+    </div>
+</main>
+
+<script src="/static/script.js"></script>
+<script>
+document.getElementById('mcq-file').addEventListener('change', function() {
+    document.getElementById('mcq-filename').textContent = this.files[0]?.name || 'No file selected';
+});
+</script>
+</body>
+</html>

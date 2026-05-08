@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brain Wave</title>
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+    <link rel="manifest" href="/static/site.webmanifest">
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="main-nav" style="display:none">
+    <a class="nav-logo" href="/">Brain Wave</a>
+    <div class="nav-links">
+        <a class="nav-link" href="/" onclick="showHome();return false;">🏠 Home</a>
+        <a class="nav-link" href="/summarize.html">📄 Summarize</a>
+        <a class="nav-link" href="/mcq.html">🧠 MCQs</a>
+        <a class="nav-link" href="/results.html">📋 History</a>
+        <a class="nav-link" href="/dashboard.html">📊 Dashboard</a>
+        <button class="nav-link" onclick="logout()" style="cursor:pointer;border:none;background:none;font-family:inherit;">🚪 Logout</button>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header id="main-header">
+    <div class="header-content">
+        <h1 class="animated-title">Brain Wave</h1>
+        <p class="animated-subtitle">Helping you in</p>
+        <p class="animated-subtitle">Turning Notes into Knowledge!</p>
+        <button class="scroll-btn" onclick="scrollToTiles()">Explore Features ↓</button>
+    </div>
+</header>
+
+<!-- ── TILES ── -->
+<div class="tiles" id="tiles">
+    <button class="tab-button" onclick="showFeature('summarize')">
+        <div class="tile-icon">📄</div>
+        <div class="tile-title">Summarize Notes</div>
+        <div class="tile-desc">Upload a PDF to get a concise AI-generated summary of your notes.</div>
+    </button>
+    <button class="tab-button" onclick="showFeature('mcq')">
+        <div class="tile-icon">🧠</div>
+        <div class="tile-title">Generate MCQs</div>
+        <div class="tile-desc">Upload a PDF to create multiple-choice questions for practice.</div>
+    </button>
+    <button class="tab-button" onclick="window.location.href='/results.html'">
+        <div class="tile-icon">📋</div>
+        <div class="tile-title">View History</div>
+        <div class="tile-desc">Check your saved summaries and generated MCQ sets.</div>
+    </button>
+</div>
+
+<!-- ── SUMMARIZE SECTION ── -->
+<div id="summarize-section" class="feature-section hidden">
+    <div class="feature-content">
+        <div class="feature-header">
+            <button class="back-pill" onclick="showHome()">← Back</button>
+            <h2>📄 Summarize Notes</h2>
+            <p>Upload a PDF and get a concise AI-generated summary instantly.</p>
+        </div>
+        <form id="summarize-form" enctype="multipart/form-data">
+            <div class="upload-zone" onclick="document.getElementById('summarize-file').click()">
+                <div class="upload-icon-big">📂</div>
+                <p class="upload-title">Click to choose a PDF</p>
+                <p class="upload-sub">or drag and drop here</p>
+                <input type="file" id="summarize-file" accept=".pdf" required style="display:none">
+                <div class="file-name" id="summarize-filename">No file selected</div>
+            </div>
+            <button type="submit" class="action-btn">✨ Summarize</button>
+        </form>
+        <div id="summarize-output" class="output-box" style="display:none"></div>
+    </div>
+</div>
+
+<!-- ── MCQ SECTION ── -->
+<div id="mcq-section" class="feature-section hidden">
+    <div class="feature-content">
+        <div class="feature-header">
+            <button class="back-pill" onclick="showHome()">← Back</button>
+            <h2>🧠 Generate MCQs</h2>
+            <p>Upload a PDF and generate practice multiple-choice questions.</p>
+        </div>
+        <form id="mcq-form" enctype="multipart/form-data">
+            <div class="upload-zone" onclick="document.getElementById('mcq-file').click()">
+                <div class="upload-icon-big">📂</div>
+                <p class="upload-title">Click to choose a PDF</p>
+                <p class="upload-sub">or drag and drop here</p>
+                <input type="file" id="mcq-file" accept=".pdf" required style="display:none">
+                <div class="file-name" id="mcq-filename">No file selected</div>
+            </div>
+            <button type="submit" class="action-btn">🎯 Generate MCQs</button>
+        </form>
+        <div id="mcq-output" class="output-box" style="display:none"></div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+<script>
+// Show filename when file selected
+document.getElementById('summarize-file').addEventListener('change', function() {
+    document.getElementById('summarize-filename').textContent = this.files[0]?.name || 'No file selected';
+});
+document.getElementById('mcq-file').addEventListener('change', function() {
+    document.getElementById('mcq-filename').textContent = this.files[0]?.name || 'No file selected';
+});
+</script>
+</body>
+</html>
