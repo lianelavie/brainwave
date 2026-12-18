@@ -177,8 +177,9 @@ function renderMCQCards(mcqs) {
 }
 
 function attachMCQListeners(container, mcqs, mcqId, filename) {
-    let answered = 0;
-    const total  = mcqs.length;
+    let answered     = 0;
+    let correctScore = 0;   // FIX: counts only questions answered correctly
+    const total      = mcqs.length;
 
     container.querySelectorAll('.mcq-opt').forEach(btn => {
         btn.addEventListener('click', function () {
@@ -195,13 +196,19 @@ function attachMCQListeners(container, mcqs, mcqId, filename) {
                 b.style.cursor = 'default';
                 if (b.dataset.val === correct) b.classList.add('correct');
             });
-            if (chosen !== correct) this.classList.add('wrong');
+
+            // FIX: only add to the score when the chosen option is right
+            if (chosen === correct) {
+                correctScore++;
+            } else {
+                this.classList.add('wrong');
+            }
 
             // update score display
             const scoreDisplay = document.getElementById('score-display');
             if (scoreDisplay) {
                 scoreDisplay.style.display = 'inline-block';
-                const correctCount = container.querySelectorAll('.mcq-opt.correct').length;
+                const correctCount = correctScore;   // FIX: was counting every revealed .correct button
                 document.getElementById('score-val').textContent = correctCount;
 
                 // save score when all answered
